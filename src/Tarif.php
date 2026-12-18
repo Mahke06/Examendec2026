@@ -7,7 +7,7 @@ use DateTimeImmutable;
 
 final class Tarif
 {
-    /** R5 */
+    /** R5 */ 
     public static function saison(string $date): int
     {
         $moisjour = substr($date, 5);
@@ -58,5 +58,22 @@ final class Tarif
             return 3;
         }
         return 1;
+    }
+
+    /** R8  */
+    public static function pourcentageLongueDuree(int $nombreNuits): int
+    {
+        if ($nombreNuits >= 14) {
+            return 15;
+        }
+        if ($nombreNuits >= 7) {
+            return 10;
+        }
+        return 0;
+    }
+
+    public static function montantRemise(int $sousTotal, int $pourcentage): int
+    {
+        return intdiv($sousTotal * $pourcentage + 50, 100);
     }
 }
