@@ -12,10 +12,11 @@
 | 3 | R13, R14, R15 | - |
 
 ## Architecture choisie
-- `Sejour` : vérifie les dates, la capacité, la durée et la disponibilité d’une demande.
-- `Tarif` : calcule les coefficients de saison, les majorations du week-end, le prix d’une nuit et tout ce qui est de la tarification.
-- `Client` : compter les sejours termines par un client.
-- `Annulation` : calcule et enregistre les pénalités, remboursements et annulations logiques.
+- `Sejour` : valide la demande, vérifie la disponibilité et prépare le devis.
+- `Tarif` : calcule les saisons, les prix par nuit, les remises, la taxe et l’acompte.
+- `Clients` : compte les séjours terminés d’un client à partir de son courriel et de la date du jour.
+- `Annulation` : calcule les pénalités et remboursements, puis annule la réservation sans supprimer sa ligne.
+- `Reservation` : refait les contrôles et enregistre la réservation dans une transaction SQLite verrouillée.
 
 ## Cas limites repérés (au moins 5)
 
