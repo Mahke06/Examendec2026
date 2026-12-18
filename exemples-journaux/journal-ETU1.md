@@ -9,7 +9,8 @@
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 1 | 18/12 11h20 | 1 | Ajout des routes | `f432329 ` | n/a |n/a |
-| 2 | 18/12||||
+| 2 | 18/12 11h50 | 1 | Variables du formulaire | `095216b` | n/a |n/a |
+| 3 | 18/12 11h10 | 1 | Validation des dates (R1) | `a7e389a` | n/a | n/a |
 
 ## Relectures croisées
 

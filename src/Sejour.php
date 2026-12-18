@@ -3,14 +3,17 @@ declare(strict_types=1);
 
 namespace Bungalows;
 
+use PDO;
+
 final class Sejour
 {
-    public static function devis(array $saisie, string $jour): array
+    public static function devis(PDO $db, array $saisie, string $jour): array
     {
         $arrivee = Dates::lire($saisie['arrivee']);
         $depart = Dates::lire($saisie['depart']);
         $erreurs = [];
 
+        // R1
         if (!$arrivee || !$depart) {
             $erreurs[] = 'Les deux dates sont de vraies dates au format AAAA-MM-JJ';
         } else {
@@ -22,11 +25,31 @@ final class Sejour
             }
         }
 
+        // R2 
+        if (!$erreurs) {
+            $sql = "SELECT
+                (SELECT COUNT(*) FROM reservation
+                 WHERE id_bungalow = ? AND statut = 'CONFIRMEE'
+                   AND arrivee < ? AND depart > ?)
+                +
+                (SELECT COUNT(*) FROM fermeture
+                 WHERE id_bungalow = ? AND debut < ? AND fin > ?)";
+            $requete = $db->prepare($sql);
+            $requete->execute([
+                $saisie['id_bungalow'], $saisie['depart'], $saisie['arrivee'],
+                $saisie['id_bungalow'], $saisie['depart'], $saisie['arrivee'],
+            ]);
+
+            if ((int) $requete->fetchColumn() > 0) {
+                $erreurs[] = 'Le bungalow est occupé à ces dates.';
+            }
+        }
+
         return [
             'saisie' => $saisie,
             'resultat' => [
                 'erreurs' => $erreurs,
-                'lignes' => $erreurs ? [] : [['Résultat', 'Dates valides']],
+                'lignes' => $erreurs ? [] : [['Résultat', 'Demande acceptable']],
                 'detail' => [],
                 'reservable' => false,
             ],
