@@ -24,8 +24,7 @@
 ## Relectures croisées
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
-|---|---|---|---|
-
+| 2 | 24ddd2a | Relecture des tarifs R5 à R12 : aucun bug repéré. | n/a |
 
 ## Étiquettes de fin de niveau posées par moi
 
@@ -33,4 +32,4 @@
 |---|---|---|
 | 1 | `niveau-1` | `2a6b9c0` |
 | 2 | | |
-| 3 | | |
+| 3 | `niveau-3` | `898d47c` |

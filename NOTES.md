@@ -33,33 +33,30 @@
 
 | Jours avant l'arrivée | Hors haute saison | Haute saison |
 |---|---|---|
-| | | |
+| 14 jours ou plus (28 ou plus) | 0 % | 0 % |
+| De 7 à 13 jours (de 14 à 27) | 30 % | 30 % |
+| De 2 à 6 jours (de 4 à 13) | 70 % | 70 % |
+| 0 ou 1 jour (0 à 3), ou arrivée dépassée | 100 % | 100 % |
 
 ## Réponses aux questions
 
-1. les 2 periodes arrivee1 et depart1 et arrivee2 et depart2 se chevauchent si :
-  - arrivee1 < depart2 et arrivee2 < depart1
+1. Deux séjours se chevauchent quand chacun commence avant la fin de l'autre : `arrivee1 < depart2` et `arrivee2 < depart1`. Si le premier départ est le même jour que la deuxième arrivée, ils ne se chevauchent pas.
 
+2. Le jour du départ n'est pas une nuit réservée. Le bungalow peut donc être occupé par un nouveau client le jour même du départ du précédent.
 
-2. Un bungalow peut etre libere le matin et accueillir de nouveaux clients ce meme jour. Par exemple, les premiers clients partent a 10 h et les suivants arrivent a 15 h
+3. Dans l'exemple C, les remises de durée et de fidélité s'appliquent toutes les deux, mais on garde seulement la plus forte : 10 % pour la durée. Dans l'exemple E, la remise de fidélité ne s'applique pas, car le séjour contient une nuit de haute saison.
 
+4. La taxe est due seulement sur les 7 premières nuits : `2 000 × 2 adultes × 7 nuits = 28 000 Ar`. Il n'y a pas de taxe pour les nuits suivantes.
 
-3. Dans C, les deux remises sont applicables, mais elles ne se cumulent pas : la duree de 10 % l'emporte sur la fidelite de 8 %. Dans E, la fidelite n'est pas applicable selon R9, car le sejour contient une nuit de haute saison ; son taux vaut donc 0 %.
+5. Le 14 juillet n'est pas en haute saison : 13 jours avant l'arrivée donne une pénalité de 30 %. Le 15 juillet est en haute saison : les seuils sont doublés, donc 13 jours donne une pénalité de 70 %.
 
+6. Supprimer la réservation ferait perdre son historique. La gérante ne verrait plus, par exemple, le montant versé ni la pénalité et le remboursement. Le code garde donc la ligne et change son statut en `ANNULEE`.
 
-4. La taxe a une limite aux 7 premieres nuits : 2 000 × 2 adultes × min(14, 7) = 28 000 Ar. apres il y a plus de taxe.
-   
-
-5. - Pour une arrivee le 14 juillet, hors haute saison, une annulation 13 jours avant correspond au palier 7 a 13 jours : penalite de 30 %.
-   -  Pour une arrivee le 15 juillet, en haute saison, les seuils sont doubles ; 13 jours tombe dans le palier 4 a 13 jours : penalite de 70 %. 
-
-
-
-6. 
-
-
-7. 
+7. Sans verrou : A vérifie la disponibilité → B vérifie la disponibilité → A insère → B insère aussi. Les deux réservations passent. Avec `BEGIN IMMEDIATE`, A verrouille la base avant de vérifier et d'insérer. B ne peut pas faire sa réservation pendant ce verrou ; sa demande est refusée au lieu de créer un doublon.
 
 ## Bogue le plus instructif
 
 Cinq lignes : le symptôme, la cause, la correction.
+`Symptôme` : le même bungalow pouvait être réservé deux fois.
+`Cause` : la disponibilité était vérifiée avant la transaction.
+`Correction` : la vérification et l’insertion sont maintenant faites après BEGIN IMMEDIATE.
