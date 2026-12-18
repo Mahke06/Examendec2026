@@ -81,10 +81,41 @@ final class Sejour
         ];
     }
 
-    public static function annuler(int $id): array
+    public static function annuler(PDO $db, int $id, string $jour): array
     {
+        $select = $db->prepare('SELECT * FROM reservation WHERE id = ?');
+        $select->execute([$id]);
+        $reservation = $select->fetch();
+
+        $hauteSaison = Tarif::saison($reservation['arrivee']) === 150;
+        $joursAvant = Dates::ecartJours($jour, $reservation['arrivee']);
+        if ($hauteSaison) {
+            $taux = $joursAvant >= 28 ? 0 : ($joursAvant >= 14 ? 30 : ($joursAvant >= 4 ? 70 : 100));
+        } else {
+            $taux = $joursAvant >= 14 ? 0 : ($joursAvant >= 7 ? 30 : ($joursAvant >= 2 ? 70 : 100));
+        }
+
+        $penalite = intdiv((int) $reservation['net'] * $taux + 50, 100);
+        $remboursement = max(0, (int) $reservation['verse'] - $penalite);
+        $resteDu = max(0, $penalite - (int) $reservation['verse']);
+
+        $update = $db->prepare("UPDATE reservation
+            SET statut='ANNULEE', penalite=?, remboursement=?, annulee_le=?
+            WHERE id=? AND statut='CONFIRMEE'");
+        $update->execute([$penalite, $remboursement, $jour, $id]);
+
         return [
-            'message' => ['type' => 'erreur', 'texte' => "Le traitement de l’annulation n’est pas défini ici (réservation n°$id)."],
+            'message' => [
+                'type' => 'ok',
+                'texte' => 'Annulation enregistrée. Pénalité : ' . number_format($penalite, 0, ',', ' ')
+                    . ' Ar, remboursement : ' . number_format($remboursement, 0, ',', ' ')
+                    . ' Ar, reste dû : ' . number_format($resteDu, 0, ',', ' ') . ' Ar.',
+            ],
         ];
+    }
+
+    private static function messageErreur(string $texte): array
+    {
+        return ['message' => ['type' => 'erreur', 'texte' => $texte]];
     }
 }
