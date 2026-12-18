@@ -9,14 +9,28 @@ final class Sejour
 {
     public static function devis(PDO $db, array $saisie, string $jour, ?int $ignorerId = null): array
     {
-        $erreurs = self::valider($db, $saisie, $jour, $ignorerId);
+        $erreurs = self::valider($db, $saisie, $jour);
+        if ($erreurs) {
+            return ['saisie' => $saisie, 'resultat' => self::refus($erreurs)];
+        }
+
+        // R2 et R7 sont tous les deux contrôlés pour afficher les deux refus si nécessaire.
+        $nuits = Dates::nuits($saisie['arrivee'], $saisie['depart']);
+        $minimum = Tarif::nuitsMinimales($nuits);
+        if (count($nuits) < $minimum) {
+            $erreurs[] = "Il faut au moins $minimum nuit(s) pour ces dates.";
+        }
+        if (!self::estDisponible($db, $saisie, $ignorerId)) {
+            $erreurs[] = 'Le bungalow est occupé à ces dates.';
+        }
         if ($erreurs) {
             return ['saisie' => $saisie, 'resultat' => self::refus($erreurs)];
         }
 
         return ['saisie' => $saisie, 'resultat' => self::calculer($db, $saisie, $jour)];
     }
-    private static function valider(PDO $db, array $saisie, string $jour, ?int $ignorerId): array
+
+    private static function valider(PDO $db, array $saisie, string $jour): array
     {
         // R1 
         $arrivee = Dates::lire($saisie['arrivee']);
@@ -47,9 +61,11 @@ final class Sejour
         } elseif ($saisie['adultes'] + intdiv($saisie['enfants'] + 1, 2) > (int) $capacite) {
             $erreurs[] = 'La capacité du bungalow est dépassée.';
         }
-        if ($erreurs) return $erreurs;
+        return $erreurs;
+    }
 
-        // R2 
+    private static function estDisponible(PDO $db, array $saisie, ?int $ignorerId): bool
+    {
         $sql = "SELECT
             (SELECT COUNT(*) FROM reservation
              WHERE id_bungalow = ? AND statut = 'CONFIRMEE'
@@ -57,16 +73,13 @@ final class Sejour
             +
             (SELECT COUNT(*) FROM fermeture
              WHERE id_bungalow = ? AND debut < ? AND fin > ?)";
-        $disponibilite = $db->prepare($sql);
-        $disponibilite->execute([
+        $requete = $db->prepare($sql);
+        $requete->execute([
             $saisie['id_bungalow'], $saisie['depart'], $saisie['arrivee'], $ignorerId, $ignorerId,
             $saisie['id_bungalow'], $saisie['depart'], $saisie['arrivee'],
         ]);
-        if ((int) $disponibilite->fetchColumn() > 0) {
-            $erreurs[] = 'Le bungalow est occupé à ces dates.';
-        }
 
-        return $erreurs;
+        return (int) $requete->fetchColumn() === 0;
     }
 
     private static function refus(array $erreurs): array
@@ -77,10 +90,6 @@ final class Sejour
     private static function calculer(PDO $db, array $saisie, string $jour): array
     {
         $nuits = Dates::nuits($saisie['arrivee'], $saisie['depart']);
-        $minimum = Tarif::nuitsMinimales($nuits);
-        if (count($nuits) < $minimum) {
-            return self::refus(["Il faut au moins $minimum nuit(s) pour ces dates."]);
-        }
 
         $requete = $db->prepare('SELECT prix_base FROM bungalow WHERE id = ?');
         $requete->execute([$saisie['id_bungalow']]);
@@ -94,7 +103,7 @@ final class Sejour
             $sousTotal += $prix;
         }
 
-        $sejoursTermines = Clients::compterSejoursTermines($db, $saisie['email'], $jour);
+        $sejoursTermines = Clients::compterSejoursTermines($saisie['email'], $jour);
         $remise = Tarif::remiseRetenue($sousTotal, $nuits, $sejoursTermines);
         $net = $sousTotal - $remise['montant'];
         $taxe = Tarif::taxeSejour($saisie['adultes'], count($nuits));
