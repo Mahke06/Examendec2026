@@ -25,7 +25,21 @@ final class Sejour
             }
         }
 
-        // R2 
+        // R3
+        if (!$erreurs) {
+            $requete = $db->prepare('SELECT capacite FROM bungalow WHERE id = ?');
+            $requete->execute([$saisie['id_bungalow']]);
+            $capacite = $requete->fetchColumn();
+
+            if ($capacite !== false) {
+                $placesNecessaires = $saisie['adultes'] + intdiv($saisie['enfants'] + 1, 2);
+                if ($placesNecessaires > (int) $capacite) {
+                    $erreurs[] = 'Capacité du bungalow dépassée.';
+                }
+            }
+        }
+
+        // R2
         if (!$erreurs) {
             $sql = "SELECT
                 (SELECT COUNT(*) FROM reservation
