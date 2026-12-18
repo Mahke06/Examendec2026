@@ -37,4 +37,26 @@ final class Tarif
     {
         return intdiv($base * static::saison($date) * static::weekend($date) + 5000, 10000);
     }
+
+    /** R7  */
+    public static function nuitsMinimales(array $nuits): int
+    {
+        $hauteSaison = false;
+
+        foreach ($nuits as $nuit) {
+            $moisjour = substr($nuit, 5);
+
+            if ($moisjour >= '12-24' || $moisjour <= '01-01') {
+                return 5;
+            }
+
+            if (static::saison($nuit) === 150) {
+                $hauteSaison = true;
+            }
+        }
+        if ($hauteSaison) {
+            return 3;
+        }
+        return 1;
+    }
 }
