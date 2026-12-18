@@ -1,7 +1,7 @@
 # Journal de bord individuel (exemple rempli)
 
 **Nom et prénom :** ANDRIANTSEHENO Ny Mahefa Kenny
-**Numéro étudiant :** ETU2
+**Numéro étudiant :** ETU004013
 **Binôme avec :** RABEMANANJARA Samimanantsoa Jonathan (ETU003894)
 
 ## Journal
@@ -22,6 +22,8 @@
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
+| 1 | 7fc17d7 | - | - |
+| 1 | 898d47c | - | - |
 
 
 

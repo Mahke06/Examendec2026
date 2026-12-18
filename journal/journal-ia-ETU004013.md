@@ -1,22 +1,23 @@
 # Journal d'usage de l'IA individuel (exemple rempli)
 
 **Nom et prénom :** ANDRIANTSEHENO Ny Mahefa Kenny
-**Numéro étudiant :** ETU2
+**Numéro étudiant :** ETU004013
 **Binôme avec :** RABEMANANJARA Samimanantsoa Jonathan (ETU003894)
 
 ## Journal
 
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
-| 1 | 10h50 | Assistant X, modèle Y | Différence entre `BEGIN` et `BEGIN IMMEDIATE` en SQLite | Gardée (explication) | Aucune, réécrit à ma façon dans `NOTES.md` | Essai à la main avec deux connexions | `4e1f9a2` |
-| 2 | 12h30 | Assistant X, modèle Y | Écrire tout le calcul du devis | **Rejetée** | Code à base de nombres à virgule : réécrit en entiers | Vanille vendredi 5 février : 216 000 Ar | `18f7a5d` |
-| 3 | 13h40 | Assistant X, modèle Y | Cas de test pour la remise de fidélité | Modifiée | Un cas donnait 5 % en haute saison, contraire à R9 : supprimé | Exemples C, D, D2, E de l'énoncé | `3b5a8f1` |
+| 1 | 12h05 | Claude, Sonnet  | Resumer les regles enonces dans le tp| Gardée | none | relecture | `ec111dc` |
+| 2 | 13h00 | Claude, Sonnet | Corrige ma requete pour compte sejour termine  | Gardée | Adapter a mon ecriture de code  | faire les tests avec Faly 5, Rakoto 2, Rasoa 0, inconnu 0 ; Rakoto au 14/01 : 3 | `0056904` |
+| 3 | pour chaque regle du niveau 2 | Claude, Sonnet  | est ce que ce code est correct par rapport a cette regle?| Gardée | recorrige le point qui est incorrect | faire les tests proposes dans le md | tous les commits de l'utilisateur Kenny |
 
 ## Bilan personnel
 
-1. L'IA a écrit le devis avec des nombres à virgule. Le résultat donnait 215 999,99 au lieu de 216 000 sur une nuit de week-end.
-2. J'ai compris pourquoi la transaction doit commencer avant la vérification de disponibilité.
-3. R10 : les remises ne se cumulent pas, la plus forte gagne, la longue durée l'emporte à égalité.
+1. je n'ai pas trouver d'erreur de calcul de l'IA. En revanche, elle a repere des erreurs dans mon code ,par exemple le trim oublie dans la requete.
+
+2. Une chose comprise grace a L'IA : l'arrondi en entiers sans float, en ajoutant la moitie du diviseur avant intdiv (+ 5000 pour le prix d'une nuit, + 5` pour les remises).
+
 
 ## Déclaration
 
