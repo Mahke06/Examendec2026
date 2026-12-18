@@ -9,7 +9,7 @@ final class Clients
     {
         $db = Base::ouvrir();
         $requete = $db->prepare("SELECT COUNT(*) FROM reservation
-        WHERE email = :courriel COLLATE NOCASE AND statut = 'CONFIRMEE'
+        WHERE lower(trim(email)) = lower(trim(:courriel)) AND statut = 'CONFIRMEE'
         AND depart <= :aujourdhui");
 
         $requete->execute([
