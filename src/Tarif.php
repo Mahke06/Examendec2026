@@ -7,6 +7,9 @@ use DateTimeImmutable;
 
 final class Tarif
 {
+    private const TAXE_PAR_ADULTE = 2000;
+    private const NUITS_TAXEES = 7;
+
     /** R5 */ 
     public static function saison(string $date): int
     {
@@ -127,5 +130,11 @@ final class Tarif
             'pourcentage' => $pourcentage,
             'montant' => static::montantRemise($sousTotal, $pourcentage),
         ];
+    }
+
+    /** R11 */
+    public static function taxeSejour(int $adultes, int $nombreNuits): int
+    {
+        return static::TAXE_PAR_ADULTE * $adultes * min($nombreNuits, static::NUITS_TAXEES);
     }
 }
