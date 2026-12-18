@@ -137,4 +137,14 @@ final class Tarif
     {
         return static::TAXE_PAR_ADULTE * $adultes * min($nombreNuits, static::NUITS_TAXEES);
     }
+
+    /** R12  */
+    public static function acompte(int $net, string $arrivee, string $aujourdhui): int
+    {
+        if (Dates::ecartJours($aujourdhui, $arrivee) < 7) {
+            return $net;
+        }
+
+        return min($net, intdiv($net * 30 + 99999, 100000) * 1000);
+    }
 }
