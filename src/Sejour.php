@@ -59,9 +59,15 @@ final class Sejour
             }
         }
 
-        // R4 : le jour du départ ne compte pas comme une nuit.
-        if (!$erreurs && Dates::ecartJours($saisie['arrivee'], $saisie['depart']) > 30) {
-            $erreurs[] = 'Le séjour ne peut pas dépasser 30 nuits.';
+        // R4 
+        if ($arrivee && $depart) {
+            if ($saisie['depart'] > $saisie['arrivee']
+                && Dates::ecartJours($saisie['arrivee'], $saisie['depart']) > 30) {
+                $erreurs[] = 'Le séjour ne peut pas dépasser 30 nuits.';
+            }
+            if ($saisie['adultes'] < 1) {
+                $erreurs[] = 'Il faut au moins un adulte.';
+            }
         }
 
         return [
