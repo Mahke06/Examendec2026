@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "0f29b6332edcb46160cf95162ce1eed5",
+    "content-hash": "21f5c53a28f934950934d7c3fa17975d",
     "packages": [
         {
             "name": "flightphp/core",
@@ -89,8 +89,7 @@
                 "issues": "https://github.com/flightphp/core/issues",
                 "source": "https://github.com/flightphp/core/tree/v3.19.5"
             },
-            "time": "2026-10-27T13:05:27+00:00",
-            "published-time": "2026-10-27T13:06:34+00:00"
+            "time": "2026-10-27T13:05:27+00:00"
         }
     ],
     "packages-dev": [],
@@ -99,7 +98,9 @@
     "stability-flags": {},
     "prefer-stable": false,
     "prefer-lowest": false,
-    "platform": {},
+    "platform": {
+        "php": ">=8.1"
+    },
     "platform-dev": {},
-    "plugin-api-version": "2.11.0"
+    "plugin-api-version": "2.6.0"
 }
