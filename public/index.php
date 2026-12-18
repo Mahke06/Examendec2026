@@ -52,7 +52,7 @@ function jourDuFormulaire(): string
 }
 
 Flight::route('GET /', fn () => page());
-Flight::route('POST /devis', fn () => page(Sejour::devis(demande())));
+Flight::route('POST /devis', fn () => page(Sejour::devis(demande(), jourDuFormulaire())));
 Flight::route('POST /reserver', fn () => page(Sejour::reserver(demande())));
 Flight::route('POST /annuler/@id', fn ($id) => page(Sejour::annuler((int) $id)));
 

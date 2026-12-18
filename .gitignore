@@ -3,6 +3,7 @@
 .env.local
 .env.*.local
 /.env
+/data/bungalows.sqlite
 database.db
 todo.md
 RESUME.md
