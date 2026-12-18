@@ -94,7 +94,7 @@ final class Sejour
             $sousTotal += $prix;
         }
 
-        $sejoursTermines = Clients::compterSejoursTermines($db, $saisie['email'], $jour);
+        $sejoursTermines = Clients::compterSejoursTermines($saisie['email'], $jour);
         $remise = Tarif::remiseRetenue($sousTotal, $nuits, $sejoursTermines);
         $net = $sousTotal - $remise['montant'];
         $taxe = Tarif::taxeSejour($saisie['adultes'], count($nuits));
