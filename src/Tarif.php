@@ -102,4 +102,30 @@ final class Tarif
         }
         return 0;
     }
+
+    /** R10 */
+    public static function remiseRetenue(int $sousTotal, array $nuits, int $sejoursTermines): array
+    {
+        $pourcentageDuree = static::pourcentageLongueDuree(count($nuits));
+        $pourcentageFidelite = static::pourcentageFidelite($nuits, $sejoursTermines);
+
+        if ($pourcentageFidelite > $pourcentageDuree) {
+            $type = 'fidélité';
+            $pourcentage = $pourcentageFidelite;
+
+        } elseif ($pourcentageDuree > 0) {
+            $type = 'longue durée';
+            $pourcentage = $pourcentageDuree;
+            
+        } else {
+            $type = 'aucune';
+            $pourcentage = 0;
+        }
+
+        return [
+            'type' => $type,
+            'pourcentage' => $pourcentage,
+            'montant' => static::montantRemise($sousTotal, $pourcentage),
+        ];
+    }
 }
