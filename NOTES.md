@@ -1,7 +1,7 @@
 # Notes du binôme
 
-**Binôme :** Prénom NOM (A) et Prénom NOM (B)
-**Groupe / classe :**
+**Binôme :** RABEMANANJARA Samimanantsoa Jonathan et ANDRIANTSEHENO Ny Mahefa Kenny
+**Groupe / classe :** P18B
 
 ## Répartition du travail
 

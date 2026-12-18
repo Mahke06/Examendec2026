@@ -3,5 +3,4 @@
 .env.local
 .env.*.local
 /.env
-/database/database.db
-/database/backups/
+database.db
