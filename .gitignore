@@ -3,5 +3,7 @@
 .env.local
 .env.*.local
 /.env
-/database/database.db
-/database/backups/
+/data/bungalows.sqlite
+database.db
+todo.md
+RESUME.md
