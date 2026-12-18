@@ -11,32 +11,29 @@ final class Sejour
     {
         $arrivee = Dates::lire($saisie['arrivee']);
         $depart = Dates::lire($saisie['depart']);
-        $erreurs = [];
-
-        // R1
         if (!$arrivee || !$depart) {
-            $erreurs[] = 'Les deux dates sont de vraies dates au format AAAA-MM-JJ';
-        } else {
-            if ($saisie['arrivee'] < $jour) {
-                $erreurs[] = 'L’arrivée ne peut pas être dans le passé.';
-            }
-            if ($saisie['depart'] <= $saisie['arrivee']) {
-                $erreurs[] = 'Le départ doit être strictement après l’arrivée.';
-            }
+            return self::reponse(['Les dates doivent être de vraies dates au format AAAA-MM-JJ.'], $saisie);
         }
 
-        // R3
-        if (!$erreurs) {
-            $requete = $db->prepare('SELECT capacite FROM bungalow WHERE id = ?');
-            $requete->execute([$saisie['id_bungalow']]);
-            $capacite = $requete->fetchColumn();
+        $erreurs = [];
+        if ($saisie['arrivee'] < $jour) $erreurs[] = 'L’arrivée ne peut pas être dans le passé.';
+        if ($saisie['depart'] <= $saisie['arrivee']) $erreurs[] = 'Le départ doit être après l’arrivée.';
 
-            if ($capacite !== false) {
-                $placesNecessaires = $saisie['adultes'] + intdiv($saisie['enfants'] + 1, 2);
-                if ($placesNecessaires > (int) $capacite) {
-                    $erreurs[] = 'Capacité du bungalow dépassée.';
-                }
-            }
+        // R4
+        $nuits = Dates::ecartJours($saisie['arrivee'], $saisie['depart']);
+        if ($saisie['depart'] > $saisie['arrivee'] && $nuits > 30) {
+            $erreurs[] = 'Le séjour ne peut pas dépasser 30 nuits.';
+        }
+        if ($saisie['adultes'] < 1) $erreurs[] = 'Il faut au moins un adulte.';
+
+        // R3
+        $requete = $db->prepare('SELECT capacite FROM bungalow WHERE id = ?');
+        $requete->execute([$saisie['id_bungalow']]);
+        $capacite = $requete->fetchColumn();
+        if ($capacite === false) {
+            $erreurs[] = 'Ce bungalow n’existe pas.';
+        } elseif ($saisie['adultes'] + intdiv($saisie['enfants'] + 1, 2) > (int) $capacite) {
+            $erreurs[] = 'La capacité du bungalow est dépassée.';
         }
 
         // R2
@@ -59,17 +56,11 @@ final class Sejour
             }
         }
 
-        // R4 
-        if ($arrivee && $depart) {
-            if ($saisie['depart'] > $saisie['arrivee']
-                && Dates::ecartJours($saisie['arrivee'], $saisie['depart']) > 30) {
-                $erreurs[] = 'Le séjour ne peut pas dépasser 30 nuits.';
-            }
-            if ($saisie['adultes'] < 1) {
-                $erreurs[] = 'Il faut au moins un adulte.';
-            }
-        }
+        return self::reponse($erreurs, $saisie);
+    }
 
+    private static function reponse(array $erreurs, array $saisie): array
+    {
         return [
             'saisie' => $saisie,
             'resultat' => [
