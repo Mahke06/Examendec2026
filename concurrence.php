@@ -52,7 +52,6 @@ try {
         'enfants' => 0,
     ];
 
-    // Sans verrou : les deux connexions vérifient avant qu'aucune n'insère.
     $devisA = Sejour::devis($connexionA, $demande, $jour)['resultat'];
     $devisB = Sejour::devis($connexionB, $demande, $jour)['resultat'];
     if ($devisA['erreurs'] || $devisB['erreurs']) {
@@ -64,8 +63,9 @@ try {
     $nombre = (int) $connexionA->query("SELECT COUNT(*) FROM reservation WHERE email='concurrence@example.mg'")->fetchColumn();
     echo "Sans verrou : les deux vérifications passent et $nombre réservations identiques sont insérées.\n";
 
-    // Avec verrou : A vérifie et insère pendant que B tente de réserver aussi.
     $demande['email'] = 'concurrence-verrou@example.mg';
+    $demande['arrivee'] = '2030-03-10';
+    $demande['depart'] = '2030-03-12';
     $connexionA->exec('BEGIN IMMEDIATE');
     $verrouA = true;
     $devis = Sejour::devis($connexionA, $demande, $jour)['resultat'];
