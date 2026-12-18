@@ -19,9 +19,8 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
 | 1 | 12h12 | Copilot, Autocompletion | Condition de chevauchement de deux périodes | gardée | n/a | relecture | `44324fc` |
-| 2 | 13h6| ChatGPT, luna 6 | Verifie si ces validations sont bonnes| gardee| n/a| relecture | `4ce1339` |
-| | | | | | | | |
-| | | | | | | | |
+| 2 | 13h06 | ChatGPT, luna 6 | Verifie si ces validations sont bonnes| gardee| n/a| relecture | `4ce1339` |
+| 3 | 13h40 | ChatGPT, luna 6 | Deplacer les fonctions d'annulation et de penalite dans un nouveau fichier | gardée | n/a | relecture | 7e3d11b |
 
 ## Bilan personnel (trois à cinq lignes)
 
