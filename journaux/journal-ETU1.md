@@ -17,6 +17,8 @@
 | 7 | 18/12 13h00 | 1 | Au moins un adulte (R4) |`7fc17d7`| mettre 0 adultes et 4 enfants | OK |
 | 8 | 18/12 13h29 | 3 | Fonction d'annulation | `0a3bd42` | n/a | n/a |
 | 9 | 18/12 13h41 | 3 | Deplacer annulation et remboursement dans nouveau fichier dediee (R13) | `7e3d11b` | n/a | n/a |
+| 10 | 18/12 14h28 | 2 | Relier les fonctions tarifaires au devis (R5 à R12) | `0300d02` | n/a | n/a |
+| 11 | 18/12 14h36 | 3 | Enregistrer une réservation dans une transaction (R15) | `1758309` | n/a | n/a |
 
 
 ## Relectures croisées
