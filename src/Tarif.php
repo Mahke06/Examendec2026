@@ -76,4 +76,30 @@ final class Tarif
     {
         return intdiv($sousTotal * $pourcentage + 50, 100);
     }
+
+    /** Indique si au moins une nuit du séjour est en haute saison. */
+    public static function contientHauteSaison(array $nuits): bool
+    {
+        foreach ($nuits as $nuit) {
+            if (static::saison($nuit) === 150) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** R9 : pourcentage de fidélité, nul si le séjour contient une nuit de haute saison. */
+    public static function pourcentageFidelite(array $nuits, int $sejoursTermines): int
+    {
+        if (static::contientHauteSaison($nuits)) {
+            return 0;
+        }
+        if ($sejoursTermines >= 5) {
+            return 8;
+        }
+        if ($sejoursTermines >= 2) {
+            return 5;
+        }
+        return 0;
+    }
 }
