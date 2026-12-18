@@ -16,6 +16,8 @@
 | 6 | 18/12 12h50 | 1 | limiter les séjours à 30 nuits (R4) |`453270b`| Date arrive 01/01/2027 - date partir 05/05/2027 | OK |
 | 7 | 18/12 13h00 | 1 | Au moins un adulte (R4) |`7fc17d7`| mettre 0 adultes et 4 enfants | OK |
 | 8 | 18/12 13h29 | 3 | Fonction d'annulation | `0a3bd42` | n/a | n/a |
+| 9 | 18/12 13h41 | 3 | Deplacer annulation et remboursement dans nouveau fichier dediee (R13) | `7e3d11b` | n/a | n/a |
+
 
 ## Relectures croisées
 
