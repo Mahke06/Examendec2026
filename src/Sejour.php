@@ -5,11 +5,31 @@ namespace Bungalows;
 
 final class Sejour
 {
-    public static function devis(array $saisie): array
+    public static function devis(array $saisie, string $jour): array
     {
+        $arrivee = Dates::lire($saisie['arrivee']);
+        $depart = Dates::lire($saisie['depart']);
+        $erreurs = [];
+
+        if (!$arrivee || !$depart) {
+            $erreurs[] = 'Les deux dates sont de vraies dates au format AAAA-MM-JJ';
+        } else {
+            if ($saisie['arrivee'] < $jour) {
+                $erreurs[] = 'L’arrivée ne peut pas être dans le passé.';
+            }
+            if ($saisie['depart'] <= $saisie['arrivee']) {
+                $erreurs[] = 'Le départ doit être strictement après l’arrivée.';
+            }
+        }
+
         return [
             'saisie' => $saisie,
-            'resultat' => ['erreurs' => [], 'lignes' => [], 'detail' => [], 'reservable' => false],
+            'resultat' => [
+                'erreurs' => $erreurs,
+                'lignes' => $erreurs ? [] : [['Résultat', 'Dates valides']],
+                'detail' => [],
+                'reservable' => false,
+            ],
         ];
     }
 

@@ -3,4 +3,4 @@
 .env.local
 .env.*.local
 /.env
-database.db
+/data/bungalows.sqlite
